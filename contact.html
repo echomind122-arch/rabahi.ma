@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رباحي | Contact</title>
+<link rel="shortcut icon" href="RABAH.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#04070f;--surface:#0a0e1a;--surface2:#0d1228;--gold:#c8a96e;--gold2:#e2c48a;--text:#f0ede8;--muted:#4a5068;--muted2:#6b7490;--border:rgba(200,169,110,.13);--border2:rgba(200,169,110,.06);--nav-bg:rgba(4,7,15,.93);--input-bg:#0a0e1a;}
+[data-theme="light"]{--bg:#f8f6f2;--surface:#ffffff;--surface2:#f5f3ef;--gold:#9a6f35;--gold2:#b8893f;--text:#1a1612;--muted:#9a9590;--muted2:#7a7570;--border:rgba(154,111,53,.2);--border2:rgba(154,111,53,.1);--nav-bg:rgba(248,246,242,.95);--input-bg:#ffffff;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;overflow-x:hidden;cursor:none;transition:background .4s,color .4s;}
+#cur{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 16px var(--gold);transition:width .2s,height .2s;}
+#cur2{width:34px;height:34px;border:1px solid rgba(200,169,110,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;border-bottom:1px solid var(--border);background:var(--nav-bg);backdrop-filter:blur(24px);transition:background .4s;}
+.nav-logo img{height:44px;filter:drop-shadow(0 0 10px rgba(200,169,110,.3));}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li a{color:var(--muted2);text-decoration:none;font-size:.65rem;letter-spacing:.12em;font-family:'DM Mono',monospace;text-transform:uppercase;transition:color .2s;padding:.5rem 1rem;position:relative;}
+.nav-links li a::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;}
+.nav-links li a:hover,.nav-links li a.active{color:var(--gold);}
+.nav-links li a:hover::after,.nav-links li a.active::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-toggle{width:44px;height:24px;background:var(--border);border-radius:12px;position:relative;cursor:none;border:1px solid var(--border);}
+.theme-toggle-dot{width:18px;height:18px;background:var(--gold);border-radius:50%;position:absolute;top:2px;right:2px;transition:transform .3s;}
+[data-theme="light"] .theme-toggle-dot{transform:translateX(-20px);}
+.theme-icon{position:absolute;font-size:.6rem;top:50%;transform:translateY(-50%);}
+.theme-icon.moon{right:6px;}.theme-icon.sun{left:6px;}
+.nav-wa{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--bg);background:linear-gradient(135deg,var(--gold),var(--gold2));padding:.44rem 1.2rem;text-decoration:none;font-weight:600;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:all .25s;}
+.nav-wa:hover{transform:translateY(-2px);}
+.burger{display:none;flex-direction:column;gap:4px;cursor:none;padding:.5rem;}
+.burger span{width:22px;height:1.5px;background:var(--gold);display:block;}
+
+.page-header{padding:8rem 2.5rem 4rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px;}
+.ph-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.page-tag{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:.75rem;display:flex;align-items:center;gap:.7rem;}
+.page-tag-line{width:22px;height:1px;background:var(--gold);}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,7rem);font-weight:700;line-height:.88;letter-spacing:-.025em;color:var(--text);}
+.page-title .hl{color:var(--gold);}
+.page-title .dim{color:transparent;-webkit-text-stroke:1px var(--border);}
+.page-sub{font-size:.82rem;color:var(--muted2);margin-top:1.25rem;line-height:2;}
+
+/* CONTACT LINKS */
+.c-links-big{display:flex;flex-direction:column;gap:1px;background:var(--border);}
+.c-link-big{display:flex;align-items:center;justify-content:space-between;padding:2rem 2.5rem;background:var(--bg);text-decoration:none;transition:background .3s;position:relative;overflow:hidden;}
+.c-link-big::before{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transition:transform .3s;}
+.c-link-big:hover{background:var(--surface);}
+.c-link-big:hover::before{transform:scaleY(1);}
+.cl-left{display:flex;align-items:center;gap:1.5rem;}
+.cl-icon{font-size:2rem;}
+.cl-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:.25rem;transition:color .3s;}
+.c-link-big:hover .cl-title{color:var(--gold);}
+.cl-sub{font-size:.65rem;color:var(--muted2);font-family:'DM Mono',monospace;letter-spacing:.08em;}
+.cl-arrow{font-size:1.2rem;color:var(--gold);transition:transform .3s;}
+.c-link-big:hover .cl-arrow{transform:translate(-5px,-5px);}
+
+/* FORM SECTION */
+.form-sec{padding:5rem 2.5rem;border-bottom:1px solid var(--border2);}
+.s-ey{display:flex;align-items:center;gap:.7rem;margin-bottom:.85rem;}
+.s-ey-line{width:22px;height:1px;background:var(--gold);}
+.s-ey-txt{font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;}
+.s-ttl{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,4rem);font-weight:700;letter-spacing:-.02em;line-height:.9;margin-bottom:3rem;color:var(--text);}
+.s-ttl .hl{color:var(--gold);}
+
+.form-wrap{max-width:700px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;}
+.form-group{display:flex;flex-direction:column;gap:.5rem;}
+.form-group.full{grid-column:1/-1;}
+.form-label{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-family:'DM Mono',monospace;}
+.form-input,.form-textarea{background:var(--input-bg);border:1px solid var(--border);color:var(--text);font-family:'Tajawal',sans-serif;font-size:.9rem;padding:.85rem 1rem;outline:none;transition:border-color .3s;width:100%;}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted);}
+.form-textarea{resize:none;height:130px;}
+.btn-submit{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;padding:.9rem 2.5rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);font-weight:700;border:none;cursor:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:all .25s;position:relative;overflow:hidden;margin-top:.5rem;}
+.btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-100%);transition:transform .5s;}
+.btn-submit:hover::before{transform:translateX(100%);}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(200,169,110,.3);}
+#form-success{display:none;text-align:center;padding:3rem;background:var(--surface);border:1px solid var(--border);}
+#form-success .s-big{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);}
+#form-success p{font-size:.82rem;color:var(--muted2);margin-top:.75rem;}
+
+/* INFO */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:4rem;}
+.info-card{background:var(--bg);padding:2rem;text-align:center;position:relative;overflow:hidden;}
+.info-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s;}
+.info-card:hover::after{transform:scaleX(1);}
+.info-icon{font-size:1.8rem;margin-bottom:.75rem;}
+.info-title{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.4rem;}
+.info-val{font-size:.7rem;color:var(--muted2);line-height:1.8;}
+.info-val a{color:var(--gold);text-decoration:none;}
+
+.r{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s;}
+.r.on{opacity:1;transform:translateY(0);}
+.rl{opacity:0;transform:translateX(-28px);transition:opacity .8s,transform .8s;}
+.rl.on{opacity:1;transform:translateX(0);}
+
+footer{padding:2rem 2.5rem;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ft-logo img{height:36px;opacity:.6;}
+footer p{font-size:.52rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.1em;}
+.ft-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.ft-links a{font-size:.52rem;color:var(--muted);text-decoration:none;letter-spacing:.12em;font-family:'DM Mono',monospace;text-transform:uppercase;transition:color .2s;}
+.ft-links a:hover{color:var(--gold);}
+
+@media(max-width:640px){
+  nav{padding:0 1.2rem;}.nav-links{display:none;}.burger{display:flex;}
+  .ph-inner{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .info-grid{grid-template-columns:1fr;}
+  .form-sec,.page-header{padding:3.5rem 1.5rem;}
+  .page-header{padding-top:6rem;}
+  footer{flex-direction:column;text-align:center;}
+}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;visibility:hidden;transition:all .4s;}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:var(--text);text-decoration:none;}
+.mobile-menu a:hover{color:var(--gold);}
+.mm-close{position:absolute;top:1.5rem;left:1.5rem;font-size:1.5rem;cursor:none;color:var(--muted2);}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+<div class="mobile-menu" id="mmenu">
+  <span class="mm-close" onclick="toggleMenu()">✕</span>
+  <a href="index.html">الرئيسية</a><a href="catalogue.html">الملابس</a>
+  <a href="livraison.html">التوصيل</a><a href="contact.html">Contact</a>
+</div>
+<nav>
+  <div class="nav-logo"><img src="rabahi.png" alt="Rabahi"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li><li><a href="catalogue.html">الملابس</a></li>
+    <li><a href="livraison.html">التوصيل</a></li><li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" onclick="toggleTheme()"><span class="theme-icon moon">🌙</span><span class="theme-icon sun">☀️</span><div class="theme-toggle-dot"></div></div>
+    <a href="https://wa.me/212600000000" target="_blank" class="nav-wa">💬 اطلب</a>
+    <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="ph-inner">
+    <div>
+      <div class="page-tag"><div class="page-tag-line"></div>Contact · تواصل</div>
+      <h1 class="page-title">تواصل<br><span class="hl">معانا</span><br><span class="dim">دابا</span></h1>
+      <p class="page-sub">راسلنا على واتساب أو Instagram — كنجاوبو بسرعة. أو راسلنا على البريد الإلكتروني.</p>
+    </div>
+    <div class="c-links-big r">
+      <a href="https://wa.me/212600000000" target="_blank" class="c-link-big">
+        <div class="cl-left"><span class="cl-icon">💬</span><div><div class="cl-title">WhatsApp</div><div class="cl-sub">+212 6XX XXX XXX · رد سريع</div></div></div>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a href="https://www.instagram.com/rabahi.ma/" target="_blank" class="c-link-big">
+        <div class="cl-left"><span class="cl-icon">📸</span><div><div class="cl-title">Instagram</div><div class="cl-sub">@rabahi.ma · بضاعة جديدة يومياً</div></div></div>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a href="mailto:rabahi.business@gmail.com" class="c-link-big">
+        <div class="cl-left"><span class="cl-icon">✉️</span><div><div class="cl-title">Email</div><div class="cl-sub">rabahi.business@gmail.com</div></div></div>
+        <span class="cl-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="form-sec">
+  <div class="s-ey r"><div class="s-ey-line"></div><span class="s-ey-txt">راسلنا</span></div>
+  <div class="s-ttl r">ابعثلنا <span class="hl">رسالة</span></div>
+  <div class="form-wrap r">
+    <div id="contact-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">الاسم</label>
+          <input class="form-input" id="f-name" type="text" placeholder="اسمك...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">واتساب أو Email</label>
+          <input class="form-input" id="f-contact" type="text" placeholder="+212 6... أو email@...">
+        </div>
+        <div class="form-group full">
+          <label class="form-label">الرسالة</label>
+          <textarea class="form-textarea" id="f-msg" placeholder="شنو تبغي؟ مقاسك؟ أي سؤال..."></textarea>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">إرسال الرسالة ↗</button>
+    </div>
+    <div id="form-success">
+      <div class="s-big">شكراً! 🎉</div>
+      <p>وصلتنا رسالتك — كنرجعو ليك على واتساب فأقرب وقت.</p>
+    </div>
+  </div>
+
+  <div class="info-grid r">
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div class="info-title">الموقع</div>
+      <div class="info-val">سطات، المغرب 🇲🇦</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">⏰</div>
+      <div class="info-title">أوقات الرد</div>
+      <div class="info-val">كل يوم 9ص — 10م<br>رد في أقل من ساعة</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">✉️</div>
+      <div class="info-title">البريد الإلكتروني</div>
+      <div class="info-val"><a href="mailto:rabahi.business@gmail.com">rabahi.business@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo"><img src="rabahi.png" alt="Rabahi"></div>
+  <p>© 2025 RABAHI · سطات · rabahi.business@gmail.com</p>
+  <div class="ft-links">
+    <a href="index.html">الرئيسية</a><a href="catalogue.html">الملابس</a>
+    <a href="livraison.html">التوصيل</a>
+    <a href="https://www.instagram.com/rabahi.ma/" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+const c1=document.getElementById('cur'),c2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.left=mx+'px';c1.style.top=my+'px';});
+(function lp(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;c2.style.left=rx+'px';c2.style.top=ry+'px';requestAnimationFrame(lp);})();
+document.querySelectorAll('a,button,.c-link-big,.info-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c1.style.width='18px';c1.style.height='18px';});
+  el.addEventListener('mouseleave',()=>{c1.style.width='10px';c1.style.height='10px';});
+});
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('rabahi-theme',d?'light':'dark');}
+const saved=localStorage.getItem('rabahi-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);
+function toggleMenu(){document.getElementById('mmenu').classList.toggle('open');}
+function submitForm(){
+  const name=document.getElementById('f-name').value;
+  const contact=document.getElementById('f-contact').value;
+  const msg=document.getElementById('f-msg').value;
+  if(!name||!contact){alert('خاصك تملى الاسم والتواصل');return;}
+  const wa=encodeURIComponent(`Salam rba7i!\nSmitek: ${name}\nContact: ${contact}\nRisala: ${msg}`);
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('form-success').style.display='block';
+  setTimeout(()=>window.open(`https://wa.me/212600000000?text=${wa}`,'_blank'),1000);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*80);});},{threshold:.06});
+document.querySelectorAll('.r,.rl').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

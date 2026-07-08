@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رباحي | الملابس</title>
+<link rel="shortcut icon" href="RABAH.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#04070f;--bg2:#06090f;--surface:#0a0e1a;--surface2:#0d1228;--gold:#c8a96e;--gold2:#e2c48a;--gold3:#f0d9a8;--text:#f0ede8;--text2:#c8c5c0;--muted:#4a5068;--muted2:#6b7490;--border:rgba(200,169,110,.13);--border2:rgba(200,169,110,.06);--nav-bg:rgba(4,7,15,.93);--card-bg:#0a0e1a;}
+[data-theme="light"]{--bg:#f8f6f2;--bg2:#f2f0ec;--surface:#ffffff;--surface2:#f5f3ef;--gold:#9a6f35;--gold2:#b8893f;--gold3:#c8a050;--text:#1a1612;--text2:#3a3530;--muted:#9a9590;--muted2:#7a7570;--border:rgba(154,111,53,.2);--border2:rgba(154,111,53,.1);--nav-bg:rgba(248,246,242,.95);--card-bg:#ffffff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;overflow-x:hidden;cursor:none;transition:background .4s,color .4s;}
+#cur{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 16px var(--gold);transition:width .2s,height .2s;}
+#cur2{width:34px;height:34px;border:1px solid rgba(200,169,110,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;border-bottom:1px solid var(--border);background:var(--nav-bg);backdrop-filter:blur(24px);transition:background .4s;}
+.nav-logo img{height:44px;filter:drop-shadow(0 0 10px rgba(200,169,110,.3));transition:filter .3s;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links li a{color:var(--muted2);text-decoration:none;font-size:.65rem;letter-spacing:.12em;font-family:'DM Mono',monospace;text-transform:uppercase;transition:color .2s;padding:.5rem 1rem;position:relative;}
+.nav-links li a::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;}
+.nav-links li a:hover,.nav-links li a.active{color:var(--gold);}
+.nav-links li a:hover::after,.nav-links li a.active::after{transform:scaleX(1);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-toggle{width:44px;height:24px;background:var(--border);border-radius:12px;position:relative;cursor:none;border:1px solid var(--border);}
+.theme-toggle-dot{width:18px;height:18px;background:var(--gold);border-radius:50%;position:absolute;top:2px;right:2px;transition:transform .3s;}
+[data-theme="light"] .theme-toggle-dot{transform:translateX(-20px);}
+.theme-icon{position:absolute;font-size:.6rem;top:50%;transform:translateY(-50%);}
+.theme-icon.moon{right:6px;}.theme-icon.sun{left:6px;}
+.nav-wa{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.1em;
+color:var(--bg);
+background:linear-gradient(135deg,var(--gold),var(--gold2));
+padding:.44rem 1.2rem;text-decoration:none;font-weight:600;
+clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);transition:all .25s;}
+.nav-wa:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(200,169,110,.3);}
+.burger{display:none;flex-direction:column;gap:4px;cursor:none;padding:.5rem;}
+.burger span{width:22px;height:1.5px;background:var(--gold);display:block;}
+
+/* PAGE HEADER */
+.page-header{padding:8rem 2.5rem 3rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px;}
+.page-header-inner{position:relative;z-index:1;}
+.page-tag{font-size:.55rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-family:'DM Mono',monospace;margin-bottom:.75rem;display:flex;align-items:center;gap:.7rem;}
+.page-tag-line{width:22px;height:1px;background:var(--gold);}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,7vw,7rem);font-weight:700;line-height:.88;letter-spacing:-.025em;color:var(--text);}
+.page-title .hl{color:var(--gold);}
+.page-title .dim{color:transparent;-webkit-text-stroke:1px var(--border);}
+.page-sub{font-size:.82rem;color:var(--muted2);margin-top:1.25rem;line-height:1.9;max-width:500px;}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:0;border-bottom:1px solid var(--border2);overflow-x:auto;padding:0 2.5rem;}
+.cat-tab{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:1.25rem 1.5rem;color:var(--muted2);background:transparent;border:none;cursor:none;transition:all .2s;white-space:nowrap;position:relative;flex-shrink:0;}
+.cat-tab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .3s;}
+.cat-tab.active{color:var(--gold);}
+.cat-tab.active::after{transform:scaleX(1);}
+.cat-tab:hover{color:var(--gold);}
+
+/* CATALOGUE BODY */
+.cat-body{padding:3rem 2.5rem;min-height:60vh;}
+
+/* SUB CATEGORY HEADER */
+.subcat-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--border2);}
+.subcat-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.75rem;}
+.subcat-icon{font-size:1.5rem;}
+.subcat-count{font-size:.58rem;letter-spacing:.15em;color:var(--muted2);font-family:'DM Mono',monospace;border:1px solid var(--border);padding:.25rem .65rem;}
+
+/* PRODUCT GRID */
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:4rem;}
+.prod-card{background:var(--surface);border:1px solid var(--border2);overflow:hidden;position:relative;cursor:none;transition:transform .35s,border-color .35s,box-shadow .35s;}
+.prod-card:hover{transform:translateY(-7px);border-color:var(--border);box-shadow:0 25px 50px var(--shadow);}
+.prod-img{width:100%;aspect-ratio:.85;background:var(--surface2);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.prod-ph{font-size:5rem;opacity:.1;transition:transform .4s,opacity .4s;}
+.prod-card:hover .prod-ph{transform:scale(1.08);opacity:.15;}
+.prod-fade{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,var(--surface) 100%);}
+.prod-badge{position:absolute;top:.8rem;left:.8rem;font-size:.46rem;letter-spacing:.14em;text-transform:uppercase;padding:.26rem .58rem;font-family:'DM Mono',monospace;background:rgba(200,169,110,.1);color:var(--gold);border:1px solid rgba(200,169,110,.22);}
+.prod-badge.new{background:rgba(74,222,128,.08);color:#4ade80;border-color:rgba(74,222,128,.2);}
+.quick{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%) translateY(12px);opacity:0;transition:all .3s;white-space:nowrap;font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;padding:.5rem 1.3rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);font-weight:600;text-decoration:none;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);}
+.prod-card:hover .quick{opacity:1;transform:translateX(-50%) translateY(0);}
+.prod-info{padding:1.2rem;}
+.prod-brand{font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);font-family:'DM Mono',monospace;margin-bottom:.35rem;}
+.prod-name{font-size:.98rem;font-weight:700;color:var(--text);margin-bottom:.35rem;line-height:1.3;}
+.prod-detail{font-size:.68rem;color:var(--muted2);line-height:1.85;margin-bottom:.9rem;}
+.prod-ft{display:flex;justify-content:space-between;align-items:center;}
+.prod-price{font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic;color:var(--gold);}
+.prod-old{font-size:.62rem;color:var(--muted);text-decoration:line-through;font-style:normal;margin-right:.3rem;}
+.prod-save{font-size:.48rem;background:rgba(200,169,110,.08);color:var(--gold);padding:.2rem .5rem;border:1px solid var(--border);font-family:'DM Mono',monospace;}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:5rem 2rem;color:var(--muted2);}
+.empty-state .e-icon{font-size:3rem;margin-bottom:1rem;}
+.empty-state p{font-size:.82rem;line-height:2;}
+
+/* SECTION HIDDEN */
+.cat-section{display:none;}
+.cat-section.active{display:block;}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s;}
+.r.on{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{padding:2rem 2.5rem;border-top:1px solid var(--border2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.ft-logo img{height:36px;opacity:.6;}
+footer p{font-size:.52rem;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:.1em;}
+.ft-links{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.ft-links a{font-size:.52rem;color:var(--muted);text-decoration:none;letter-spacing:.12em;font-family:'DM Mono',monospace;text-transform:uppercase;transition:color .2s;}
+.ft-links a:hover{color:var(--gold);}
+
+/* MOBILE */
+@media(max-width:640px){
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .cat-body{padding:2rem 1.2rem;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .page-header{padding:6rem 1.5rem 2.5rem;}
+  footer{flex-direction:column;text-align:center;}
+}
+@media(max-width:400px){.prod-grid{grid-template-columns:1fr;}}
+
+/* MOBILE MENU */
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;opacity:0;visibility:hidden;transition:all .4s;}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:2.5rem;font-style:italic;color:var(--text);text-decoration:none;transition:color .2s;}
+.mobile-menu a:hover{color:var(--gold);}
+.mm-close{position:absolute;top:1.5rem;left:1.5rem;font-size:1.5rem;cursor:none;color:var(--muted2);}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<div class="mobile-menu" id="mmenu">
+  <span class="mm-close" onclick="toggleMenu()">✕</span>
+  <a href="index.html" onclick="toggleMenu()">الرئيسية</a>
+  <a href="catalogue.html" onclick="toggleMenu()">الملابس</a>
+  <a href="livraison.html" onclick="toggleMenu()">التوصيل</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+</div>
+
+<nav>
+  <div class="nav-logo"><img src="rabahi.png" alt="Rabahi"></div>
+  <ul class="nav-links">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="catalogue.html" class="active">الملابس</a></li>
+    <li><a href="livraison.html">التوصيل</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <span class="theme-icon moon">🌙</span>
+      <span class="theme-icon sun">☀️</span>
+      <div class="theme-toggle-dot"></div>
+    </div>
+    <a href="https://wa.me/212600000000" target="_blank" class="nav-wa">💬 اطلب</a>
+    <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-tag"><div class="page-tag-line"></div>Catalogue · الملابس</div>
+    <h1 class="page-title">كل <span class="hl">الملابس</span><br><span class="dim">متوفرة</span></h1>
+    <p class="page-sub">ملابس مختارة من الشطيبة والسوق — Sport، Casual، Tenues وWinter. كل حاجة بثمنها الحقيقي.</p>
+  </div>
+</div>
+
+<!-- CATEGORY TABS -->
+<div class="cat-tabs">
+  <button class="cat-tab active" onclick="switchTab('sport',this)">🏃 Sport</button>
+  <button class="cat-tab" onclick="switchTab('casual',this)">👕 Casual</button>
+  <button class="cat-tab" onclick="switchTab('tenue',this)">🧥 Tenues</button>
+  <button class="cat-tab" onclick="switchTab('winter',this)">🧣 Winter</button>
+</div>
+
+<!-- CATALOGUE BODY -->
+<div class="cat-body">
+
+  <!-- SPORT -->
+  <div class="cat-section active" id="tab-sport">
+    <div class="subcat-header r">
+      <div class="subcat-title"><span class="subcat-icon">🏃</span> Sport</div>
+      <span class="subcat-count">Training · Survêtements · Shorts</span>
+    </div>
+    <div class="prod-grid r">
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🏃</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Survêtement Nike Training" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Nike</div><div class="prod-name">Survêtement Training Complet</div><div class="prod-detail">مقاس L، جاكيت + سيرفال، رمادي، حالة ممتازة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">700 MAD</span>270 MAD</div><span class="prod-save">-61%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">⚽</div><div class="prod-fade"></div><span class="prod-badge">Bon état</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Short Adidas Sport" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Adidas</div><div class="prod-name">Short Sport Training</div><div class="prod-detail">مقاس M، لون أسود، خفيف ومريح للرياضة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">200 MAD</span>75 MAD</div><span class="prod-save">-62%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🎽</div><div class="prod-fade"></div><span class="prod-badge new">جديد</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had T-shirt Sport Under Armour" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Under Armour</div><div class="prod-name">T-shirt Sport Compression</div><div class="prod-detail">مقاس XL، سريع الجفاف، مريح جداً</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">300 MAD</span>110 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🏋️</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Jogging Puma" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Puma</div><div class="prod-name">Jogging Slim Fit</div><div class="prod-detail">مقاس M، مرن ومريح، أسود كلاسيك</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">350 MAD</span>130 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🥋</div><div class="prod-fade"></div><span class="prod-badge">Bon état</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Veste Sport Zipped" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Nike</div><div class="prod-name">Veste Sport Zippée</div><div class="prod-detail">مقاس L، خفيفة، مثالية للرياضة الصباحية</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">500 MAD</span>180 MAD</div><span class="prod-save">-64%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🩱</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Ensemble Sport Adidas" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Adidas</div><div class="prod-name">Ensemble Sport 3 Bandes</div><div class="prod-detail">مقاس XL، كلاسيك Adidas، أبيض وأسود</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">650 MAD</span>240 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASUAL -->
+  <div class="cat-section" id="tab-casual">
+    <div class="subcat-header r">
+      <div class="subcat-title"><span class="subcat-icon">👕</span> Casual</div>
+      <span class="subcat-count">T-shirts · Jeans · Basics</span>
+    </div>
+    <div class="prod-grid r">
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">👕</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had T-shirt Nike Oversize" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Nike</div><div class="prod-name">T-shirt Oversize</div><div class="prod-detail">مقاس XL، أبيض، حالة ممتازة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">150 MAD</span>65 MAD</div><span class="prod-save">-57%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">👖</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Jean Levi's 501" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Levi's</div><div class="prod-name">Jean 501 Original</div><div class="prod-detail">مقاس 32×32، أصلي 100%، حالة رائعة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">500 MAD</span>195 MAD</div><span class="prod-save">-61%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🎽</div><div class="prod-fade"></div><span class="prod-badge new">جديد</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Polo Ralph Lauren" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Ralph Lauren</div><div class="prod-name">Polo Classic</div><div class="prod-detail">مقاس M، أزرق فاتح، فاخر وعلامة أصلية</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">350 MAD</span>130 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">👟</div><div class="prod-fade"></div><span class="prod-badge">Bon état</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Chemise H&M" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">H&M</div><div class="prod-name">Chemise Slim Casual</div><div class="prod-detail">مقاس M، بيضاء كارو خفيف، يومية مريحة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">180 MAD</span>70 MAD</div><span class="prod-save">-61%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🩳</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Short Jeans" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Zara</div><div class="prod-name">Short Jeans Casual</div><div class="prod-detail">مقاس M، جينز خفيف، مثالي للصيف</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">220 MAD</span>85 MAD</div><span class="prod-save">-61%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🧤</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Hoodie Champion" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Champion</div><div class="prod-name">Hoodie Classic</div><div class="prod-detail">مقاس L، رمادي، ناعم ودافئ</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">400 MAD</span>155 MAD</div><span class="prod-save">-61%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TENUES -->
+  <div class="cat-section" id="tab-tenue">
+    <div class="subcat-header r">
+      <div class="subcat-title"><span class="subcat-icon">🧥</span> Tenues</div>
+      <span class="subcat-count">Chic · Ensembles · Élégant</span>
+    </div>
+    <div class="prod-grid r">
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🧥</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Veste Blazer" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Zara</div><div class="prod-name">Blazer Slim Élégant</div><div class="prod-detail">مقاس M، أسود، مثالي للمناسبات</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">600 MAD</span>220 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">👔</div><div class="prod-fade"></div><span class="prod-badge">Bon état</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Chemise Élégante" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">H&M Premium</div><div class="prod-name">Chemise Élégante Oxford</div><div class="prod-detail">مقاس L، بيضاء، قماش جيد للمناسبات</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">250 MAD</span>90 MAD</div><span class="prod-save">-64%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">👗</div><div class="prod-fade"></div><span class="prod-badge new">جديد</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Ensemble Complet" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Massimo Dutti</div><div class="prod-name">Ensemble Chic Complet</div><div class="prod-detail">مقاس M، نيلي كحلي، كلاسيك وأنيق</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">900 MAD</span>320 MAD</div><span class="prod-save">-64%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WINTER -->
+  <div class="cat-section" id="tab-winter">
+    <div class="subcat-header r">
+      <div class="subcat-title"><span class="subcat-icon">🧣</span> Winter</div>
+      <span class="subcat-count">Pulls · Vestes · Manteaux</span>
+    </div>
+    <div class="prod-grid r">
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🧥</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Manteau Hiver" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Zara</div><div class="prod-name">Manteau Hiver Chaud</div><div class="prod-detail">مقاس L، بيج، دافئ جداً للشتاء</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">800 MAD</span>290 MAD</div><span class="prod-save">-64%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🧣</div><div class="prod-fade"></div><span class="prod-badge">نقي</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Pull Tommy Hilfiger" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Tommy Hilfiger</div><div class="prod-name">Pull Chaud Winter</div><div class="prod-detail">مقاس L، نيلي، ناعم وفاخر</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">450 MAD</span>165 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🧤</div><div class="prod-fade"></div><span class="prod-badge new">جديد</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Doudoune Nike" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">Nike</div><div class="prod-name">Doudoune Légère</div><div class="prod-detail">مقاس M، مبطنة، خفيفة ودافئة</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">700 MAD</span>260 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img"><div class="prod-ph">🥶</div><div class="prod-fade"></div><span class="prod-badge">Bon état</span>
+          <a href="https://wa.me/212600000000?text=Salam rba7i, bghit had Veste Hiver H&M" class="quick" target="_blank">اطلب دابا ↗</a>
+        </div>
+        <div class="prod-info"><div class="prod-brand">H&M</div><div class="prod-name">Veste Hiver Casual</div><div class="prod-detail">مقاس XL، رمادي غامق، عملية للشتاء</div>
+          <div class="prod-ft"><div class="prod-price"><span class="prod-old">500 MAD</span>185 MAD</div><span class="prod-save">-63%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-logo"><img src="/mnt/user-data/uploads/694144065_2863067250712244_1295384369683862533_n.pngrabahi.png" alt="Rabahi"></div>
+  <p>© 2025 RABAHI · سطات · rabahi.business@gmail.com</p>
+  <div class="ft-links">
+    <a href="index.html">الرئيسية</a>
+    <a href="livraison.html">التوصيل</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.instagram.com/rabahi.ma/" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<script>
+const c1=document.getElementById('cur'),c2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.left=mx+'px';c1.style.top=my+'px';});
+(function lp(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;c2.style.left=rx+'px';c2.style.top=ry+'px';requestAnimationFrame(lp);})();
+document.querySelectorAll('a,button,.prod-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c1.style.width='18px';c1.style.height='18px';});
+  el.addEventListener('mouseleave',()=>{c1.style.width='10px';c1.style.height='10px';});
+});
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('rabahi-theme',d?'light':'dark');}
+const saved=localStorage.getItem('rabahi-theme');if(saved)document.documentElement.setAttribute('data-theme',saved);
+function toggleMenu(){document.getElementById('mmenu').classList.toggle('open');}
+function switchTab(tab,btn){
+  document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.cat-section').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.querySelectorAll('#tab-'+tab+' .r').forEach(el=>el.classList.remove('on'));
+  setTimeout(()=>{document.querySelectorAll('#tab-'+tab+' .r').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),i*80));},50);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*80);});},{threshold:.06});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+// URL param
+const p=new URLSearchParams(window.location.search).get('cat');
+if(p){const btn=document.querySelector(`[onclick*="${p}"]`);if(btn)switchTab(p,btn);}
+</script>
+</body>
+</html>
